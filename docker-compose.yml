@@ -41,11 +41,10 @@ services:
       - ./notebooks:/home/jovyan/work
 
   superset:
-    image: apache/superset
+    build:
+      context: ./superset
     container_name: superset
-
     ports:
       - "8088:8088"
-
     environment:
       SUPERSET_SECRET_KEY: secretkey
